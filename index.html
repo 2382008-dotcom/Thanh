@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Câu lạc bộ THPT Võ Nguyên Giáp</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:200px;   /* Tăng khoảng cách */
+margin-top:50px;
+}
+.title{
+font-size:28px;
+margin-bottom:15px;
+background:linear-gradient(45deg, red, orange, yellow, green, blue, violet);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+font-weight:bold;
+}
+}
+.title {
+    font-size: 26px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Segoe UI',sans-serif;
+color:white;
+overflow-x:hidden;
+background:#0f172a;
+}
+
+/* ===== CANVAS 3D ===== */
+#bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* ===== NAV ===== */
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:16px;
+display:flex;
+justify-content:center;
+gap:30px;
+background:rgba(15,23,42,0.6);
+backdrop-filter:blur(12px);
+z-index:1000;
+}
+
+nav a{
+color:#e0f2fe;
+font-weight:600;
+transition:0.3s;
+}
+nav a:hover{color:#38bdf8}
+
+/* ===== HERO ===== */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:46px;
+font-weight:900;
+background:linear-gradient(90deg,#38bdf8,#a78bfa);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.hero p{
+margin-top:12px;
+opacity:0.9;
+}
+
+/* ===== SECTION ===== */
+.section{
+padding:100px 8%;
+}
+
+/* ===== CARD ===== */
+
+
+.card{
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(18px);
+padding:25px;
+border-radius:20px;
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.04);
+}
+
+.card h2{
+font-size:22px;
+font-weight:800;
+margin-bottom:10px;
+color:#e0f2fe;
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:15px;
+margin-top:12px;
+}
+
+/* ===== TABLE ===== */
+.table-box{
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#38bdf8;
+color:#000;
+padding:12px;
+}
+
+td{
+padding:12px;
+border-bottom:1px solid rgba(255,255,255,0.3);
+text-align:center;
+}
+
+tr:hover{background:rgba(255,255,255,0.15)}
+
+/* ===== FORM ===== */
+.form-box{
+max-width:600px;
+margin:auto;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(18px);
+padding:30px;
+border-radius:20px;
+}
+
+.form-box input,
+.form-box select,
+.form-box textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:none;
+outline:none;
+}
+
+.form-box button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#38bdf8;
+color:#000;
+font-weight:bold;
+cursor:pointer;
+}
+.form-box button:hover{background:#a78bfa}
+</style>
+</head>
+
+<body>
+    
+<canvas id="bg"></canvas>
+<nav>
+  <a href="#stem">STEM</a>
+  <a href="#vanhoa">Văn hóa đọc</a>
+  <a href="#songxanh">Sống xanh</a>
+  <a href="#tienganh">Tiếng Anh</a>
+  <a href="#thethao">Thể thao</a>
+  <a href="#phapluat">Pháp luật</a>
+  <a href="#vannhe">Văn nghệ</a>
+</nav>
+
+
+
+<section class="hero">
+<h1>CÂU LẠC BỘ TRƯỜNG THPT VÕ NGUYÊN GIÁP</h1>
+<p>Thiết kế bởi Thanh – 12A3</p>
+</section>
+
+<section id="clb" class="section">
+<h2 class="text-3xl font-bold text-center mb-10">7 Câu lạc bộ</h2>
+<div class="grid">
+
+<!-- STEM -->
+<section id="stem">
+<div class="card">
+<div class="title">CLB STEM</div>
+<p><strong>Tôn chỉ:</strong> Phát triển tư duy khoa học và sáng tạo công nghệ.</p>
+<p><strong>Tiêu chí:</strong> Đam mê nghiên cứu, tư duy logic, chủ động học hỏi.</p>
+<p><strong>Lịch hoạt động:</strong> Thứ 4 (Thí nghiệm), Thứ 7 (Thiết kế sản phẩm).</p>
+<a href="https://ibb.co/FkcTC26W"><img src="https://i.ibb.co/RGtwdf2S/IMG-1771434493322-1771434588527.jpg" alt="IMG-1771434493322-1771434588527" border="0"></a>
+</div>
+</section>
+
+<!-- Văn hóa đọc -->
+<section id="vanhoa">
+<div class="card">
+<div class="title">CLB Văn hóa đọc</div>
+<p><strong>Tôn chỉ:</strong> Lan tỏa văn hóa đọc và phát triển tư duy phản biện.</p>
+<p><strong>Tiêu chí:</strong> Yêu sách, chia sẻ kiến thức, tham gia tích cực.</p>
+<p><strong>Lịch hoạt động:</strong> Thứ 4(Đọc sách).</p>
+<a href="https://ibb.co/KzXvQfnr"><img src="https://i.ibb.co/yBXjMZ2Q/IMG-1771676369962-1771676385757.jpg" alt="IMG-1771676369962-1771676385757" border="0"></a>
+</div>
+</section>
+
+<!-- Sống xanh -->
+<section id="songxanh">
+<div class="card">
+<div class="title">CLB Sống xanh</div>
+<p><strong>Tôn chỉ:</strong> Bảo vệ môi trường học đường.</p>
+<p><strong>Tiêu chí:</strong> Trách nhiệm, hành động tích cực.</p>
+<p><strong>Lịch hoạt động:</strong> Chủ nhật (Dọn rác), Thứ 4(Trồng cây).</p>
+<a href="https://ibb.co/xt054b59"><img src="https://i.ibb.co/7d5y9DyM/CLB-SX-2.jpg" alt="CLB-SX-2" border="0"></a>
+</div>
+</section>
+
+<!-- Tiếng Anh -->
+<section id="tienganh">
+<div class="card">
+<div class="title">CLB Tiếng Anh</div>
+<p><strong>Tôn chỉ:</strong> Phát triển kỹ năng giao tiếp tiếng Anh.</p>
+<p><strong>Tiêu chí:</strong> Tự tin, chủ động, kiên trì.</p>
+<p><strong>Lịch hoạt động:</strong> Thứ 4 (Speaking), .</p>
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+</div>
+</section>
+
+<!-- Thể thao -->
+<section id="thethao">
+<div class="card">
+<div class="title">CLB Thể thao</div>
+<p><strong>Tôn chỉ:</strong> Rèn luyện thể chất và tinh thần đồng đội.</p>
+<p><strong>Tiêu chí:</strong> Kỷ luật, bền bỉ, fair-play.</p>
+<p><strong>Lịch hoạt động:</strong> Thứ 4  (Bóng đá, bóng chuyền).</p>
+<a href="https://ibb.co/pv4TtL0G"><img src="https://i.ibb.co/svs40Vmk/IMG-1771676370099-1771676387907.jpg" alt="IMG-1771676370099-1771676387907" border="0"></a>
+</div>
+</section>
+
+<!-- Pháp luật -->
+<section id="phapluat">
+<div class="card">
+<div class="title">CLB Pháp luật</div>
+<p><strong>Tôn chỉ:</strong> Nâng cao hiểu biết pháp luật.</p>
+<p><strong>Tiêu chí:</strong> Trung thực, tư duy phản biện.</p>
+<p><strong>Lịch hoạt động:</strong> Thứ 4 (Tìm hiểu luật), .</p>
+<a href="https://ibb.co/hR6HCn9H"><img src="https://i.ibb.co/279P5LhP/IMG-1771685159612-1771685209124.jpg" alt="IMG-1771685159612-1771685209124" border="0"></a>
+</div>
+</section>
+
+<!-- Văn nghệ -->
+<section id="vannhe">
+<div class="card">
+<div class="title">CLB Văn nghệ</div>
+<p><strong>Tôn chỉ:</strong> Phát triển tài năng nghệ thuật.</p>
+<p><strong>Tiêu chí:</strong> Sáng tạo, tự tin biểu diễn.</p>
+<p><strong>Lịch hoạt động:</strong>  4 (Tập luyện).</p>
+<a href="https://ibb.co/JR5wXDCH"><img src="https://i.ibb.co/ynWcLHVq/Vannghe4.jpg" alt="Vannghe4" border="0"></a>
+</div>
+</section>
+</div>
+</section>
+
+<script>
+const canvas=document.getElementById("bg");
+const c=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let particles=[];
+for(let i=0;i<120;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2+1,
+dx:(Math.random()-0.5)*0.4,
+dy:(Math.random()-0.5)*0.4
+});
+}
+
+function animate(){
+c.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+c.beginPath();
+c.arc(p.x,p.y,p.r,0,Math.PI*2);
+c.fillStyle="rgba(56,189,248,0.8)";
+c.fill();
+p.x+=p.dx;
+p.y+=p.dy;
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+onresize=()=>{canvas.width=innerWidth;canvas.height=innerHeight;}
+</script>
+<p>Lịch sinh hoạt chung: Chiều thứ 4 hằng tuần — 14h00</p>
+<table>
+<tr>
+<th>STT</th>
+<th>Tuần</th>
+<th>Câu lạc bộ</th>
+<th>Người phụ trách</th>
+</tr>
+<tr><td>1</td><td>1</td><td>CLB STEM</td><td>Phan Thị Điệp</td></tr>
+<tr><td>2</td><td>1</td><td>CLB Văn hóa đọc</td><td>Vũ Thị Lan Hương</td></tr>
+<tr><td>3</td><td>2</td><td>CLB Sống xanh</td><td>Nguyễn Thị Thúy Hằng</td></tr>
+<tr><td>4</td><td>2</td><td>CLB Pháp luật</td><td>Phạm Thị Tám</td></tr>
+<tr><td>5</td><td>3</td><td>CLB Văn nghệ</td><td>Nguyễn Thị Ly</td></tr>
+<tr><td>6</td><td>4</td><td>CLB Tiếng Anh</td><td>Nguyễn Thanh Nhã</td></tr>
+<tr><td>7</td><td>4</td><td>CLB Thể dục thể thao</td><td>Đỗ Tấn Khương</td></tr>
+</table>
+</body>
+</html>
